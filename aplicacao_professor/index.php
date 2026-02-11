@@ -13,42 +13,45 @@
    <header>
       <nav>
          <div class="menu_container">
-            <a href="./index.html"><img src="./image/icon-home.svg" alt="Botão home" id="btnHome"></a>
+            <a href="./index.php"><img src="./image/icon-home.svg" alt="Botão home" id="btnHome"></a>
 
             <div id="divBusca">
-               <input type="text" id="txtBusca" placeholder="Pesquisar..."/>
+               <label for="txtBusca" class="sr-only">Pesquisar arquivo</label>
+               <input type="text" id="txtBusca" placeholder="Pesquisar..." aria-label="Pesquisar por título ou assunto"/>
                <img src="./image/icon-lupa.svg" id="btnBusca" alt="Buscar"/>
              </div>
 
             <ul>
-               <li> 
-                  <a href="./index.html"> Impressos 
-                  </a>   
+               <li>
+                  <a href="./index.php"> Impressos
+                  </a>
                </li>
-               <li> 
-                  <a href="./src/page_meus_envios.html"> Meus envios 
-                  </a>   
+               <li>
+                  <a href="./src/page_meus_envios.html"> Meus envios
+                  </a>
                </li>
-               <li> 
-                  <a href="./src/enviar_arquivo.html"> Novo envio 
-                  </a>   
+               <li>
+                  <a href="./src/enviar_arquivo.html"> Novo envio
+                  </a>
                </li>
 
             </ul>
             <div class="notificacion_profile">
                <a href="./src/notificacoes.html"><img src="./image/icon-notification.svg" alt="Icone de notificação">
                </a>
-               <img src="./image/icon-profile.svg" alt="Icone do perfil" onclick="menuDropDown()">
+               <button type="button" class="profile-trigger" onclick="menuDropDown()" aria-label="Abrir menu do perfil">
+                  <img src="./image/icon-profile.svg" alt="Icone do perfil">
+               </button>
             </div>
-            
+
          </div>
-         
+
       </nav>
    </header>
    <!-- menu Drop-Down com informações de login do usuário -->
    <div class="action">
       <div class="profile" onclick="menuDropDown()">
-         <img src="./image/icon-profile.svg">
+         <img src="./image/icon-profile.svg" alt="Foto do perfil">
       </div>
       <div class="menu">
          <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
@@ -61,23 +64,30 @@
 
    <main>
       <?php
-        include "./src/config.php";
+        $rows = [];
+        $errorMessage = null;
 
-        //realiza query de consulta
-        $result = $conn->query("SELECT * FROM Arquivo;");
-        //guarda essa query na variavel $row
-        $row = mysqli_fetch_all($result, MYSQLI_ASSOC);
+        try {
+          include "./src/config.php";
 
-        // echo print_r($row);
+          //realiza query de consulta
+          $result = $conn->query("SELECT * FROM Arquivo;");
+          //guarda essa query na variavel $rows
+          $rows = mysqli_fetch_all($result, MYSQLI_ASSOC);
+        } catch (Throwable $exception) {
+          $errorMessage = "Não foi possível carregar os impressos agora.";
+        }
+
+        $totalCards = 0;
 
         //array para gerar cards de notificações
-        foreach ($row as $item) {
-          //Caso a situação do Documento for 1 (Mas pode ser alterado para "Entregue"), ele será exibido nas notificações.
-          if ($item["situacao"] == "0") { ?>
-            <div class="container_arquivoRece">
-              <div class="status_arquivo">
-
-              </div>
+        foreach ($rows as $item) {
+          //Caso a situação do Documento for 0 (pendente), ele será exibido na home.
+          if ($item["situacao"] == "0") {
+            $totalCards++;
+            ?>
+            <article class="container_arquivoRece" data-search="<?= strtolower(trim($item['titulo'] . ' ' . $item['assunto'])) ?>">
+              <div class="status_arquivo"></div>
               <div class="identificacao_envio">
                   <div class="ideti_remetente">
                     <img class="icon_person" src = "./image/icons8-pessoa-do-sexo-masculino-90.png" alt="icon do avatar de perfil">
@@ -85,17 +95,22 @@
               </div>
               <div class="info_arquivo">
                 <div>
-                  <h4 class="text_title">
-                  <?= $item["titulo"] ?></h5>
-                  <h5 class="text_subject"><?= $item["assunto"] ?></h5>
-                  <h5 class="text_number_of_pages">N° de copias: <?= $item["qtd_impressao"] ?></h5>
+                  <h4 class="text_title"><?= htmlspecialchars($item["titulo"]) ?></h4>
+                  <h5 class="text_subject"><?= htmlspecialchars($item["assunto"]) ?></h5>
+                  <h5 class="text_number_of_pages">N° de cópias: <?= htmlspecialchars($item["qtd_impressao"]) ?></h5>
                 </div>
-                <h5>Até <?= $item["data_entrega"] ?></h5>
+                <h5>Até <?= htmlspecialchars($item["data_entrega"]) ?></h5>
               </div>
-          </div>
-                     
+            </article>
+
         <?php }
         }
+
+        if ($errorMessage) { ?>
+         <p class="empty_state"><?= htmlspecialchars($errorMessage) ?></p>
+      <?php } elseif ($totalCards === 0) { ?>
+         <p class="empty_state">Nenhum impresso pendente no momento.</p>
+      <?php }
       ?>
    </main>
 
