@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
    <meta charset="UTF-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -24,11 +24,11 @@
 
             <ul>
                <li> 
-                  <a href="../index.php"> Impressos 
+                  <a href="../src/page_impressos.php"> Impressos 
                   </a>   
                </li>
                <li> 
-                  <a href="../src/page_meus_envios.html"> Meus envios 
+                  <a href="../src/page_meus_envios.php"> Meus envios 
                   </a>   
                </li>
                <li> 
@@ -38,7 +38,7 @@
 
             </ul>
             <div class="notificacion_profile">
-               <a href="../src/notificacoes.html"><img src="../image/icon-notification.svg" alt="Icone de notificação">
+               <a href="../src/notificacoes.php"><img src="../image/icon-notification.svg" alt="Icone de notificação">
                </a>
                <img src="../image/icon-profile.svg" alt="Icone do perfil">
             </div>
@@ -49,7 +49,7 @@
    <!-- Menu Drop-Down para opções de gerenciamento de login (sair e entrar em um login válido) -->
    <div class="action">
       <div class="profile" onclick="menuDropDown()">
-         <img src="./image/icon-profile.svg">
+         <img src="../image/icon-profile.svg" alt="">
       </div>
       <div class="menu">
          <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
@@ -64,47 +64,56 @@
       <!-- Campo de arquivos recebidos -->
       <form action="handleFileRequest.php" method="POST" enctype="multipart/form-data">
          <div class="container_titlAssun">
-            <label for="">Título: </label>
-            <input type="text" name="titulo" id="titulo" placeholder="Adicione um título"/>
+            <label for="titulo">Título: </label>
+            <input type="text" name="titulo" id="titulo" placeholder="Adicione um título" maxlength="100" required/>
             <br/>
-            <label for="">Assunto: </label>
-            <input type="text" name="assunto" id="assunto" placeholder="Informe o assunto do arquivo"/> 
+            <label for="assunto">Assunto: </label>
+            <input type="text" name="assunto" id="assunto" placeholder="Informe o assunto do arquivo" maxlength="100" required/> 
          </div>         
 
          <div class="info_envio">
             <div>
                <div>
-                  <label for="cars">Tipo do documento:</label> 
+                  <label for="tipo_docs">Tipo do documento:</label> 
                   <br/>
-                  <select id="tipo_docs">
-                     <option value="prova" >Prova </option>
-                     <option value="avaliacao"> Avaliação </option>
-                     <option value="apostila"> Apostila </option>
+                  <select id="tipo_docs" name="categoria" required>
+                     <option value="prova">Prova</option>
+                     <option value="atividade">Atividade</option>
+                     <option value="apostila">Apostila</option>
                   </select>
                </div>
 
-               <div>
+               <fieldset class="escolha_cor">
                   <legend>Qual a cor das impressões:</legend>
-                  <input type="radio" name="cor" id="preto_branco" placeholder="Preto e branco" checked/> 
+                  <input type="radio" name="cor" id="preto_branco" value="Preto e Branco" checked/> 
                   <label for="preto_branco">Preto e branco</label>
-                  <input type="radio" name="cor" id="colorido" placeholder="Colorido"/>
+                  <input type="radio" name="cor" id="colorido" value="Colorido"/>
                   <label for="colorido">Colorido</label>
-               </div>
+               </fieldset>
                
             </div>
          
             <div class="div_numCopia">
-               <input type="number" name="nCopias" placeholder="Nº de cópias:">
-               <input type="date" name="date">
+               <label for="nCopias">Nº de cópias:</label>
+               <input type="number" name="nCopias" id="nCopias" min="1" max="999" required>
+               <label for="data_entrega">Entregar até:</label>
+               <input type="date" name="data_entrega" id="data_entrega" required>
             </div>
             
          </div>
 
          <div class="enviar_arquivo">  
-            <input type="file" name="file" id="upload_pdf" accept=".pdf"/>
+            <label for="upload_pdf">Arquivo em PDF:</label>
+            <input type="file" name="file" id="upload_pdf" accept=".pdf,application/pdf" required/>
             <input type="submit" name="submit" value="Enviar" id="button_enviar"/>   
          </div>
       </form>
+      <script>
+         //não deixa escolher um prazo que já passou
+         const hoje = new Date();
+         hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+         document.querySelector('#data_entrega').min = hoje.toISOString().slice(0, 10);
+      </script>
    </main>
 </body>
 </html>

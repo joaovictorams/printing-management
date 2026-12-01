@@ -82,3 +82,13 @@ main{
 .info_arquivo button{
    margin: 4rem 0;
 }
+
+/* o formulário do botão "Impressão concluída" fica na mesma linha do "Negar impressão" */
+.info_arquivo .form_concluir{
+   display: inline;
+}
+
+.info_arquivo .aviso_negado{
+   color: #DD6F6F;
+   margin: 2rem 0;
+}

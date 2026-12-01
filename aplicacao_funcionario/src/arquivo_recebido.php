@@ -1,3 +1,39 @@
+<?php
+   include "./funcoes.php";
+
+   $id = (int) ($_GET["id"] ?? 0);
+   $arquivo = null;
+   $erroBanco = false;
+
+   try {
+      // botões "Impressão concluída" e "Negar impressão"
+      if ($_SERVER["REQUEST_METHOD"] === "POST" && $id) {
+         $acao = $_POST["acao"] ?? "";
+
+         if ($acao === "concluir") {
+            $stmt = conexao()->prepare("UPDATE arquivo SET situacao = '1' WHERE id_arquivo = ? AND situacao = '0';");
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            header("Location: arquivo_impresso.php?id=" . $id);
+            exit;
+         }
+
+         if ($acao === "negar") {
+            $motivo = trim($_POST["mensagem_esclarecimento"] ?? "");
+            $motivo = function_exists("mb_substr") ? mb_substr($motivo, 0, 255) : substr($motivo, 0, 255);
+            $stmt = conexao()->prepare("UPDATE arquivo SET situacao = '2', observacao = ? WHERE id_arquivo = ? AND situacao = '0';");
+            $stmt->bind_param("si", $motivo, $id);
+            $stmt->execute();
+            header("Location: nao_impresso.php");
+            exit;
+         }
+      }
+
+      $arquivo = $id ? buscarArquivo($id) : null;
+   } catch (Throwable $ex) {
+      $erroBanco = true;
+   }
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,8 +42,10 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Arquivo recebido</title>
    <link rel="stylesheet" href="../styles/style.css">
+   <script>if (localStorage.getItem('menuLateral') === 'fechado') document.documentElement.classList.add('menu-fechado');</script>
    <link rel="stylesheet" href="../styles/style_page_recebido.css">
    <script src="../js/menu.js" defer></script>
+   <script src="../js/profile.js" defer></script>
    <script src="../js/popup_page_recebido.js" defer></script>
 </head>
 <body>
@@ -25,31 +63,31 @@
                         </a>
                      </li>
                      <li>
-                        <a href="../src/prova.html">
+                        <a href="../src/prova.php">
                            <img src="../image/icon-prova.svg" alt="Icone de prova"/>
                            Prova
                         </a>
                      </li>
                      <li>
-                        <a href="../src/atividade.html">
+                        <a href="../src/atividade.php">
                            <img src="../image/icon-atividade.svg" alt="Icone de atividades"/>
                            Atividade
                         </a>
                      </li>
                      <li>
-                        <a href="../src/apostila.html">
+                        <a href="../src/apostila.php">
                            <img src="../image/icon-apostila.svg" alt="Icone de apostilas"/>
                            Apostila
                         </a>
                      </li>
                      <li>
-                        <a href="../src/impressos.html">
+                        <a href="../src/impressos.php">
                            <img src="../image/icon-impressos.svg" alt="Icone de impressos"/>
                            Impresso
                         </a>
                      </li>
                      <li>
-                        <a href="../src/nao_impresso.html">
+                        <a href="../src/nao_impresso.php">
                            <img src="../image/icon-naoImpresso.svg" alt="Icone de não impressos"/>
                            Não impresso
                         </a>
@@ -69,7 +107,7 @@
 
             <ul>
                <li> 
-                  <a href="../index.html"> <img src="../image/icon-home.svg" alt="Icone da home-page"> 
+                  <a href="../index.php"> <img src="../image/icon-home.svg" alt="Icone da home-page"> 
                   </a>   
                </li>
                <li> 
@@ -89,7 +127,7 @@
    <!-- menu Drop-Down com informações de login do usuário -->
    <div class="action">
       <div class="profile" onclick="menuDropDown()">
-         <img src="./image/icon-profile.svg">
+         <img src="../image/icon-profile.svg" alt="">
       </div>
       <div class="menu_perfil">
          <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
@@ -101,17 +139,24 @@
    </div>
    <main>
       <div class="content_container">
+         <?php if ($erroBanco) { ?>
+            <p class="aviso_conteudo">Não foi possível carregar o arquivo agora. Tente novamente em alguns instantes.</p>
+         <?php } elseif (!$arquivo) { ?>
+            <p class="aviso_conteudo">Arquivo não encontrado.</p>
+         <?php } else { ?>
          <div calss="arquivo_recebido">
-            <img src="../image/icon_pdf.png" alt="Arquivo recebido para impressão">
+            <a href="../../uploads/<?= rawurlencode($arquivo["nome"]) ?>" target="_blank" title="Abrir o PDF">
+               <img src="../image/icon_pdf.png" alt="Abrir o PDF do arquivo recebido para impressão">
+            </a>
          </div>
    
          <div class="info_arquivo">
-            <h2>Título: Título do arquivo</h2>
-            <h3>Assunto: Aqui vai o assunto tratado no arquivo</h3>
+            <h2>Título: <?= e($arquivo["titulo"]) ?></h2>
+            <h3>Assunto: <?= e($arquivo["assunto"]) ?></h3>
             
             <div class="info_limites">
-               <h4>Prazo estipulado: 00/00/0000</h4>
-               <h4>Número de cópias: Nº</h4>
+               <h4>Prazo estipulado: <?= e(formatarData($arquivo["data_entrega"])) ?></h4>
+               <h4>Número de cópias: <?= e($arquivo["qtd_impressao"]) ?> (<?= e($arquivo["cor"]) ?>)</h4>
             </div>
             
             <div class="info_remetente">
@@ -119,9 +164,17 @@
                <h4>example@ifba.edu.br</h4>
             </div>
 
-            <button class="btn_negar" name="btn_negar" id="btn_negar">Negar impressão</button>
-            <a href="../src/arquivo_impresso.html"><button class="btn_concluido" name="btn_concluido" id="btn_concluido">Impressão concluída</button></a>
+            <?php if ($arquivo["situacao"] == "0") { ?>
+               <button class="btn_negar" name="btn_negar" id="btn_negar">Negar impressão</button>
+               <form method="POST" class="form_concluir">
+                  <input type="hidden" name="acao" value="concluir">
+                  <button type="submit" class="btn_concluido" name="btn_concluido" id="btn_concluido">Impressão concluída</button>
+               </form>
+            <?php } elseif ($arquivo["situacao"] == "2") { ?>
+               <h4 class="aviso_negado">Impressão negada<?= $arquivo["observacao"] ? ": " . e($arquivo["observacao"]) : "" ?></h4>
+            <?php } ?>
          </div>
+         <?php } ?>
       </div>
    </main>
 
@@ -131,9 +184,9 @@
          <div class="popup_close"> X </div>
          <div class="popup_container">
             <h3>Qual o motivo da sua rejeição a essa impressão?</h3>
-            <form action="">
-               <textarea name="mensagem_esclarecimento" id="mensagem_esclarecimento" cols="30" rows="10">
-               </textarea>
+            <form method="POST">
+               <input type="hidden" name="acao" value="negar">
+               <textarea name="mensagem_esclarecimento" id="mensagem_esclarecimento" cols="30" rows="10" maxlength="255" required></textarea>
 
                <button type="submit" name="enviar" value="Enviar" class="popup_button" id="enviar">Enviar</button>
             </form>

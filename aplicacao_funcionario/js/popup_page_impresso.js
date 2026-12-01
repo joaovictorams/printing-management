@@ -1,9 +1,12 @@
 const button = document.querySelector('#btn_confirme');
 const popup = document.querySelector('.div_popup');
 
-button.addEventListener('click', ()=> {
-   popup.style.display = 'block';
-})
+// o botão só aparece quando o arquivo ainda pode receber essa ação
+if (button) {
+   button.addEventListener('click', ()=> {
+      popup.style.display = 'block';
+   })
+}
 
 popup.addEventListener('click', event => {
    const offPopup = event.target.classList[0];

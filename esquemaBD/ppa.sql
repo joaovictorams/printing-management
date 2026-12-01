@@ -38,7 +38,9 @@ CREATE TABLE `arquivo` (
   `data_envio` varchar(20) DEFAULT NULL,
   `cor` varchar(25) NOT NULL,
   `titulo` varchar(100) NOT NULL,
-  `assunto` varchar(100) NOT NULL
+  `assunto` varchar(100) NOT NULL,
+  `categoria` varchar(20) DEFAULT NULL,
+  `observacao` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --

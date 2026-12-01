@@ -6,6 +6,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Recebidos</title>
    <link rel="stylesheet" href="./styles/style.css">
+   <script>if (localStorage.getItem('menuLateral') === 'fechado') document.documentElement.classList.add('menu-fechado');</script>
    <script src="./js/menu.js" defer></script>
    <script src="./js/profile.js" defer></script>
 </head>
@@ -19,36 +20,36 @@
                <nav>
                   <ul>
                      <li>
-                        <a href="./index.html"> <img src="./image/icon-recebidos.svg" alt="Icone de recebidos" srcset="">
+                        <a href="./index.php"> <img src="./image/icon-recebidos.svg" alt="Icone de recebidos" srcset="">
                            Recebidos
                         </a>
                      </li>
                      <li>
-                        <a href="./src/prova.html">
+                        <a href="./src/prova.php">
                            <img src="./image/icon-prova.svg" alt="Icone de prova" srcset="">
                            Prova
                         </a>
                      </li>
                      <li>
-                        <a href="./src/atividade.html">
+                        <a href="./src/atividade.php">
                            <img src="./image/icon-atividade.svg" alt="Icone de atividades" srcset="">
                            Atividade
                         </a>
                      </li>
                      <li>
-                        <a href="./src/apostila.html">
+                        <a href="./src/apostila.php">
                            <img src="./image/icon-apostila.svg" alt="Icone de apostilas" srcset="">
                            Apostila
                         </a>
                      </li>
                      <li>
-                        <a href="./src/impressos.html">
+                        <a href="./src/impressos.php">
                            <img src="./image/icon-impressos.svg" alt="Icone de impressos" srcset="">
                            Impresso
                         </a>
                      </li>
                      <li>
-                        <a href="./src/nao_impresso.html">
+                        <a href="./src/nao_impresso.php">
                            <img src="./image/icon-naoImpresso.svg" alt="Icone de não impressos" srcset="">
                            Não impresso
                         </a>
@@ -68,7 +69,7 @@
 
             <ul>
                <li> 
-                  <a href="./index.html"> <img src="./image/icon-home.svg" alt="Icone da home-page"> 
+                  <a href="./index.php"> <img src="./image/icon-home.svg" alt="Icone da home-page"> 
                   </a>   
                </li>
                <li> 
@@ -87,7 +88,7 @@
    <!-- menu Drop-Down com informações de login do usuário -->
    <div class="action">
       <div class="profile" onclick="menuDropDown()">
-         <img src="./image/icon-profile.svg">
+         <img src="./image/icon-profile.svg" alt="">
       </div>
       <div class="menu_perfil">
          <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
@@ -99,85 +100,11 @@
    </div>
 
    <main>
-      <div class="container_arquivoRece">
-         <div class="status_arquivo">
-
-         </div>
-
-         <a href="./src/arquivo_recebido.html">
-            <div class="identificacao_envio">
-               <div class="ideti_remetente">
-                  <img class="icon_person" src = "./image/icons8-pessoa-do-sexo-masculino-90.png" alt="icon do avatar de perfil">
-
-                  <span>
-                     <h5 class="nonme_usuario">Nome do professor</h5>                 
-                     <h5 class="email_remetenye"> email@ifba.edu.br </h5>
-                  </span>
-               </div>
-                  
-               <span>TIPO</span>
-            </div>
-      
-            <div class="info_arquivo">
-               <div>
-                  <h4 class="text_title">Titulo: Titulo do arquivo</h5>
-                  <h5 class="text_subject">Assunto: Assunto do arquivo</h5>
-                  <h5 class="text_number_of_pages">N° de copias: 20</h5>
-                  <h5>Até dd/mm/aaa</h5>
-               </div>
-            </div>
-         </a>
-      </div>
-
       <?php
-         include "./src/config.php";
+         include "./src/funcoes.php";
 
-         //realiza query de consulta
-         $result = $conn->query("SELECT * FROM Arquivo;");
-         //guarda essa query na variavel $row
-         $row = mysqli_fetch_all($result, MYSQLI_ASSOC);
-
-         // echo print_r($row);
-
-         //array para gerar cards de notificações
-         foreach ($row as $item) {
-           //Caso a situação do Documento for 1 (Mas pode ser alterado para "Entregue"), ele será exibido nas notificações.
-           if ($item["situacao"] == "0") { ?>
-            
-            <div class="container_arquivoRece">
-                <div class="status_arquivo">
-
-                </div>
-
-               <a href="./src/arquivo_recebido.html">
-                  <div class="identificacao_envio">
-                     <div class="ideti_remetente">
-                        <img class="icon_person" src = "./image/icons8-pessoa-do-sexo-masculino-90.png" alt="icon do avatar de perfil">
-
-                        <span>
-                           <h5 class="nonme_usuario">Nome do professor</h5>                 
-                           <h5 class="email_remetenye"> email@ifba.edu.br </h5>
-                        </span>
-                     </div>
-                     
-                     <span>TIPO</span>
-                  </div>
-         
-                  <div class="info_arquivo">
-                     <div>
-                           <h4 class="text_title"><?= $item["titulo"] ?></h5>
-                           <h5 class="text_subject">Assunto: <?= $item["assunto"] ?></h5>
-                           <h5 class="text_number_of_pages">N° de copias: <?= $item["qtd_impressao"] ?></h5>
-                           <h5>Até <?= $item["data_entrega"] ?></h5>
-                     </div>
-                     
-                  </div>
-               </a>
-            </div>
-            
-            <?php }
-            }
-         ?>
+         listarArquivos("situacao = '0'", [], "./", "Nenhum arquivo aguardando impressão.");
+      ?>
    </main>
 </body>
 </html>

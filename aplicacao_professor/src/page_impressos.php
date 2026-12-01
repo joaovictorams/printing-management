@@ -5,7 +5,8 @@
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <link rel="stylesheet" href="../styles/style.css">
-   <title>Home</title>
+   <link rel="stylesheet" href="../styles/conteudo_style.css">
+   <title>Impressos</title>
    <script src="../js/menu.js" defer></script>
 </head>
 <body>
@@ -23,11 +24,11 @@
 
             <ul>
                <li> 
-                  <a href="../index.php"> Impressos 
+                  <a href="../src/page_impressos.php"> Impressos 
                   </a>   
                </li>
                <li> 
-                  <a href="../src/page_meus_envios.html"> Meus envios 
+                  <a href="../src/page_meus_envios.php"> Meus envios 
                   </a>   
                </li>
                <li> 
@@ -37,7 +38,7 @@
 
             </ul>
             <div class="notificacion_profile">
-               <a href="../src/notificacoes.html"><img src="../image/icon-notification.svg" alt="Icone de notificação">
+               <a href="../src/notificacoes.php"><img src="../image/icon-notification.svg" alt="Icone de notificação">
                </a>
                <a href="#"><img src="../image/icon-profile.svg" alt="Icone do perfil">
                </a>
@@ -47,11 +48,10 @@
          
       </nav>
    </header>
-
    <!-- Menu Drop-Down para opções de gerenciamento de login (sair e entrar em um login válido) -->
    <div class="action">
       <div class="profile" onclick="menuDropDown()">
-         <img src="./image/icon-profile.svg">
+         <img src="../image/icon-profile.svg" alt="">
       </div>
       <div class="menu">
          <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
@@ -61,5 +61,13 @@
          </ul>
       </div>
    </div>
+
+   <main>
+      <?php
+        include "./funcoes.php";
+
+        listarArquivos("situacao = '1'", [], "../", "Nenhum arquivo impresso ainda.", false);
+      ?>
+   </main>
 </body>
 </html>

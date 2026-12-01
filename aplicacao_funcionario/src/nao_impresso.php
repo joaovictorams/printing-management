@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
    <meta charset="UTF-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Arquivo impresso</title>
+   <title>Arquivos não impressos</title>
    <link rel="stylesheet" href="../styles/style.css">
-   <link rel="stylesheet" href="../styles/style_page_impressos.css">
+   <script>if (localStorage.getItem('menuLateral') === 'fechado') document.documentElement.classList.add('menu-fechado');</script>
    <script src="../js/menu.js" defer></script>
-   <script src="../js/popup_page_impresso.js" defer></script>
+   <script src="../js/profile.js" defer></script>
 </head>
 <body>
    <header>
@@ -25,31 +26,31 @@
                         </a>
                      </li>
                      <li>
-                        <a href="../src/prova.html">
+                        <a href="../src/prova.php">
                            <img src="../image/icon-prova.svg" alt="Icone de prova"/>
                            Prova
                         </a>
                      </li>
                      <li>
-                        <a href="../src/atividade.html">
+                        <a href="../src/atividade.php">
                            <img src="../image/icon-atividade.svg" alt="Icone de atividades"/>
                            Atividade
                         </a>
                      </li>
                      <li>
-                        <a href="../src/apostila.html">
+                        <a href="../src/apostila.php">
                            <img src="../image/icon-apostila.svg" alt="Icone de apostilas"/>
                            Apostila
                         </a>
                      </li>
                      <li>
-                        <a href="../src/impressos.html">
+                        <a href="../src/impressos.php">
                            <img src="../image/icon-impressos.svg" alt="Icone de impressos"/>
                            Impresso
                         </a>
                      </li>
                      <li>
-                        <a href="../src/nao_impresso.html">
+                        <a href="../src/nao_impresso.php">
                            <img src="../image/icon-naoImpresso.svg" alt="Icone de não impressos"/>
                            Não impresso
                         </a>
@@ -69,7 +70,7 @@
 
             <ul>
                <li> 
-                  <a href="../index.html"> <img src="../image/icon-home.svg" alt="Icone da home-page"> 
+                  <a href="../index.php"> <img src="../image/icon-home.svg" alt="Icone da home-page"> 
                   </a>   
                </li>
                <li> 
@@ -89,7 +90,7 @@
    <!-- menu Drop-Down com informações de login do usuário -->
    <div class="action">
       <div class="profile" onclick="menuDropDown()">
-         <img src="./image/icon-profile.svg">
+         <img src="../image/icon-profile.svg" alt="">
       </div>
       <div class="menu_perfil">
          <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
@@ -100,49 +101,11 @@
       </div>
    </div>
    <main>
-      <div class="content_container">   
-         <div class="info_arquivo">
-            <h2>Título: Título do arquivo</h2>
-            <div class="div_info">
-               <div class="info_remetente">
-                  <img src="../image/icons8-pessoa-do-sexo-masculino-90.png" alt="Ícone de avatar do perfil">
-                  <div>
-                     <h3>Nome do Professor remetente</h3>
-                     <h4>example@ifba.edu.br</h4>
-                  </div>
-                  
-               </div>
-               <div class="info_limites">
-                  <h4>Prazo estipulado: 00/00/0000</h4>
-                  <h4>Número de cópias: Nº</h4>
-               </div>
-            </div>
-            
-            <h3>Assunto: Aqui vai o assunto tratado no arquivo</h3>
-            <div class="style_icon_arquivo">
-               <img src="../image/icon_pdf.png" alt="Arquivo recebido para impressão" class="img_arquivo_recebido">
-            </div>
+      <?php
+         include "./funcoes.php";
 
-            <button class="btn_confirme" value="btn_confirme" name="btn_confirme" id="btn_confirme">Confirmar entrega</button>
-         </div>
-      </div>
+         listarArquivos("situacao = '2'", [], "../", "Nenhuma impressão negada.");
+      ?>
    </main>
-
-   <!-- Popup para negação de impressão -->
-   <div class="div_popup">
-      <div class="popup">
-         <div class="popup_close"> X </div>
-         <div class="popup_container">
-            <h3>Para confirmar a entrega informe a senha de usuário</h3>
-            <h4>Usuário: Nome do usuário</h4>
-            <h4>SIAP: 0000000</h4>
-            <form action="">
-               <input type="password" placeholder="Insira sua senha aqui" name="mensagem_esclarecimento" id="senha_usuario"/>
-
-               <button type="submit" name="Confirmar" value="Confirmar" class="popup_button" id="confirmar">Confirmar</button>
-            </form>
-         </div>
-      </div>
-   </div>
 </body>
 </html>
