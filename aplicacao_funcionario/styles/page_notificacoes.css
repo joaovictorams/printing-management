@@ -1,43 +1,101 @@
+/* a lista de notificações ocupa a largura toda do <main>, em vez de uma
+   coluna do grid usado pelos cards de arquivo */
+.container_notificacoes{
+   grid-column: 1 / -1;
+   width: 100%;
+   max-width: 60rem;
+   margin: 1rem auto;
+}
+
 .nova_notificacao{
    background-color: #314E02;
+   border: .4px solid #fff;
+   border-radius: 4px;
    display: flex;
-   justify-content: space-between;
+   align-items: center;
+   gap: 1rem;
    color: #fff;
    font-size: 10pt;
-   width: 100vw;
-   height: 3.1rem;
-   margin-bottom: .2rem;
-}
-
-.nova_notificacao{
-   border: .4px solid #fff;
-}
-
-.nova_notificacao div:first-child{
-   border-right: 1px #fff solid ;
-   width: 20%;
+   width: 100%;
+   min-height: 3.1rem;
+   padding: .6rem 1rem;
+   margin-bottom: .4rem;
 }
 
 .nova_notificacao div{
    display: flex;
-   margin: auto 2.3rem;
+   align-items: center;
 }
 
-.nova_notificacao div p{
-   margin: auto .3rem;
-   
+/* remetente: avatar e nome */
+.nova_notificacao .icon_style{
+   flex: 0 0 11rem;
+   gap: .5rem;
+   padding-right: 1rem;
+   border-right: 1px #fff solid;
+   align-self: stretch;
+}
+
+.nova_notificacao .icon_style img{
+   width: 2.4rem;
+   flex-shrink: 0;
+}
+
+/* título e assunto ocupam o espaço que sobra */
+.info_notificacao{
+   flex: 1;
+   min-width: 0;
+   gap: 1rem;
+}
+
+.nova_notificacao .info_arquivo_style{
+   flex: 1;
+   min-width: 0;
+}
+
+.nova_notificacao .info_arquivo_style h3,
+.nova_notificacao .info_arquivo_style h4{
+   overflow-wrap: anywhere;
+}
+
+/* horário, dia e contador */
+.nova_notificacao .info_add{
+   flex-shrink: 0;
+   gap: .6rem;
 }
 
 .nova_notificacao span{
    color: #BCC6AB;
-   margin: auto 1rem;
 }
 
-.nova_notificacao div:last-child span{
-   color: red;
-   background-color: #A40C0C;
+/* Style para notificação não visualizada */
+.nova_notificacao .info_add span{
+   color: #e65f5f;
+   background-color: #5c0a0a;
    width: 1.7rem;
+   height: 1.7rem;
+   line-height: 1.1rem;
    text-align: center;
    padding: .3rem;
    border-radius: 50%;
+}
+
+/* telas pequenas: título e assunto ficam um embaixo do outro */
+@media (max-width: 700px){
+   .nova_notificacao{
+      flex-wrap: wrap;
+   }
+
+   .nova_notificacao .icon_style{
+      flex-basis: 100%;
+      border-right: none;
+      border-bottom: 1px #fff solid;
+      padding: 0 0 .5rem;
+   }
+
+   .info_notificacao{
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: .3rem;
+   }
 }

@@ -1,10 +1,11 @@
 /* container do menu */
 .menu_container{
    background-color: #3C6100;
-   width: 100%;
    height: 4rem;
    position: fixed;
-   top: 0vh;
+   top: 0;
+   left: 0;
+   right: 0;
    display: flex;
    justify-content: space-between;
    align-items: center;   
@@ -33,8 +34,8 @@
    background-color: #fff;
    border: solid 1px;
    border-radius: 5px;
-   width: 10rem;
-   height: 1.5rem;
+   width: 15rem;
+   height: 1.8rem;
    align-items: center;
    display: flex; 
  }
@@ -45,6 +46,7 @@
 
  #divBusca img{
    margin: auto;
+   width: 12%;
  }
 
  #txtBusca{
@@ -54,7 +56,8 @@
    font-size: 18px;
    border: none;
    height: 1.3rem;
-   width: 7.6rem;
+   width: 12rem;
+   border: none;
  }
 
 /* menu lateral  hamburger*/
@@ -88,49 +91,241 @@
    border-radius: 100%;
 }
 
-.menu {
+/* menu lateral: fica fixo à esquerda, abaixo da barra do topo, e o
+   conteúdo da página é deslocado para não ficar por baixo dele */
+:root {
+   --menu-largura: 15rem;
+   --topo-altura: 4rem;
+}
+
+body {
+   padding-left: var(--menu-largura);
+}
+
+.menu_container {
+   z-index: 20;
+}
+
+/* ocupa a altura toda da tela, por cima da barra do topo */
+.menu_container .menu {
    position: fixed;
+   z-index: 1;
    top: 0;
+   left: 0;
+   width: var(--menu-largura);
    height: 100%;
+   overflow-y: auto;
    background-color: #000;
    text-align: center;
-   
+   display: flex;
+   flex-direction: column;
 }
 
-.menu ul {
+.menu_container .menu > nav {
+   display: flex;
+   flex-direction: column;
+   flex: 1;
+}
+
+.menu_container .menu ul {
    list-style: none;
    display: block;
-   margin-top: .8rem;
-   
+   padding-top: 1.5rem;
+   flex: 1;
 }
 
-.menu ul li {
+.menu_container .menu ul li {
    display: block;
-   width: 85%;
-   align-items: center;
-   padding: .3rem;
+   width: auto;
+   margin: 0 .8rem;
+   padding: .3rem 0;
 }
 
-.menu ul li img {
+.menu_container .menu ul li:last-child {
+   margin-right: .8rem;
+}
+
+.menu_container .menu ul li img {
    display: block;
    margin: auto;
 }
 
-.menu ul li a {
+.menu_container .menu ul li a {
    transition: 0.3s;
    display: block;
    color: #fff;
    font-size: 14pt;
    text-decoration: none;
    padding: .3rem;
+   border-radius: 4px;
 }
 
-.menu ul li a:hover {
+.menu_container .menu ul li a:hover {
    background-color: rgb(49, 54, 85);
 }
 
-.effect {
-   transition: margin 0.4s;
+/* página aberta no momento */
+.menu_container .menu ul li a.ativo {
+   background-color: #3C6100;
 }
 
+.menu_container .menu #btnClose {
+   margin: 1rem auto;
+   cursor: pointer;
+}
 
+/* o botão de abrir só aparece com o menu recolhido; "visibility" mantém
+   o espaço dele, para a busca e os ícones não mudarem de lugar */
+#btnMenu {
+   visibility: hidden;
+}
+
+/* menu recolhido pelo usuário (escolha salva entre as páginas) */
+.menu-fechado body {
+   padding-left: 0;
+}
+
+.menu-fechado #btnMenu {
+   visibility: visible;
+}
+
+.menu-fechado .menu_container .menu {
+   transform: translateX(-100%);
+}
+
+/* a animação só é ligada depois do carregamento, para a página não
+   "piscar" com o menu abrindo ou fechando ao entrar */
+.menu-pronto body {
+   transition: padding-left 0.3s;
+}
+
+.menu-pronto .menu_container .menu {
+   transition: transform 0.3s;
+}
+
+/* telas pequenas: o menu não cabe ao lado do conteúdo, então começa
+   fechado e abre por cima da página */
+@media (max-width: 900px) {
+   body {
+      padding-left: 0;
+   }
+
+   .menu_container .menu {
+      transform: translateX(-100%);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, .4);
+   }
+
+   .menu-aberto .menu_container .menu {
+      transform: none;
+   }
+
+   #btnMenu {
+      visibility: visible;
+   }
+
+   .menu-aberto #btnMenu {
+      visibility: hidden;
+   }
+}
+
+/* Perfil */
+.action{
+   position: fixed;
+   z-index: 30;
+   top: .1rem;
+   right: 2rem;
+}
+
+.action .profile{
+   position: relative;
+   width: 4rem;
+   height: 4rem;
+   overflow: hidden;
+}
+.action .profile img{
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 0;
+   height: 0;
+   object-fit: cover;
+}
+
+.action .menu_perfil{
+   position: absolute;
+   top: .1rem;
+   right: -.4rem;
+   padding: 1rem 1.3rem;
+   background: #fff;
+   width: 200px;
+   box-shadow: 0 5px 25px rgba(0,0,0,.1);
+   border-radius: 15px;
+   transition: 0.5s;
+   visibility: hidden;
+   opacity: 0;
+}
+
+.action .menu_perfil.active{
+   top: 80px;
+   visibility: visible;
+   opacity: 1;
+}
+
+.action .menu_perfil::before{
+   content: '';
+   position: absolute;
+   top: -5px;
+   right: 28px;
+   width: 20px;
+   height: 20px;
+   background: #fff;
+   transform: rotate(45deg);
+}
+
+.action .menu_perfil h3{
+   width: 100%;
+   text-align: center;
+   font-size: 18px;
+   padding: 20px 0;
+   font-weight: 500;
+   font-size: 18px;
+   color: black;
+   line-height: 1.2rem;
+}
+
+.action .menu_perfil h3 span{
+   font-size: 14px;
+   color: #7B7B7B;
+   font-weight: 400;
+}
+
+.action .menu_perfil ul li{
+   list-style: none;
+   padding: 10px 0;
+   border-top: 1px solid rgba(0, 0, 0, 0.5);
+   display: flex;
+   align-items: center;
+}
+
+.action .menu_perfil ul li img{
+   max-width: 20px;
+   margin-right: 10px;
+   opacity: 0.5;
+   transition: 0.5s;
+}
+
+.action .menu_perfil ul li img{
+   opacity: 1;
+}
+
+.action .menu_perfil ul li a{
+   display: inline-block;
+   text-decoration: none;
+   color: #555;
+   font-weight: 500;
+   transition: 0.5s;
+}
+
+.action .menu_perfil ul li:hover a {
+   color: #009220;
+}

@@ -7,7 +7,9 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Arquivos impressos</title>
    <link rel="stylesheet" href="../styles/style.css">
+   <script>if (localStorage.getItem('menuLateral') === 'fechado') document.documentElement.classList.add('menu-fechado');</script>
    <script src="../js/menu.js" defer></script>
+   <script src="../js/profile.js" defer></script>
 </head>
 
 <body>
@@ -20,36 +22,36 @@
                <nav>
                   <ul>
                      <li>
-                        <a href="../index.html"> <img src="../image/icon-recebidos.svg" alt="Icone de recebidos">
+                        <a href="../index.php"> <img src="../image/icon-recebidos.svg" alt="Icone de recebidos">
                            Recebidos
                         </a>
                      </li>
                      <li>
-                        <a href="../src/prova.html">
+                        <a href="../src/prova.php">
                            <img src="../image/icon-prova.svg" alt="Icone de prova"/>
                            Prova
                         </a>
                      </li>
                      <li>
-                        <a href="../src/atividade.html">
+                        <a href="../src/atividade.php">
                            <img src="../image/icon-atividade.svg" alt="Icone de atividades"/>
                            Atividade
                         </a>
                      </li>
                      <li>
-                        <a href="../src/apostila.html">
+                        <a href="../src/apostila.php">
                            <img src="../image/icon-apostila.svg" alt="Icone de apostilas"/>
                            Apostila
                         </a>
                      </li>
                      <li>
-                        <a href="../src/impressos.html">
+                        <a href="../src/impressos.php">
                            <img src="../image/icon-impressos.svg" alt="Icone de impressos"/>
                            Impresso
                         </a>
                      </li>
                      <li>
-                        <a href="../src/nao_impresso.html">
+                        <a href="../src/nao_impresso.php">
                            <img src="../image/icon-naoImpresso.svg" alt="Icone de não impressos"/>
                            Não impresso
                         </a>
@@ -69,7 +71,7 @@
 
             <ul>
                <li> 
-                  <a href="../index.html"> <img src="../image/icon-home.svg" alt="Icone da home-page"> 
+                  <a href="../index.php"> <img src="../image/icon-home.svg" alt="Icone da home-page"> 
                   </a>   
                </li>
                <li> 
@@ -85,118 +87,26 @@
          
       </nav>
    </header>
+
+   <!-- menu Drop-Down com informações de login do usuário -->
+   <div class="action">
+      <div class="profile" onclick="menuDropDown()">
+         <img src="../image/icon-profile.svg" alt="">
+      </div>
+      <div class="menu_perfil">
+         <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
+         <ul>
+            <li><img src="https://img.icons8.com/external-inkubators-detailed-outline-inkubators/344/external-profile-ecommerce-user-interface-inkubators-detailed-outline-inkubators.png" alt=""><a href="#">Criar conta</a></li>
+            <li><img src="https://img.icons8.com/ios/344/exit.png" alt=""><a href="#">Sair da conta</a></li>
+         </ul>
+      </div>
+   </div>
    <main>
-      <div class="container_arquivoRece">
-         <div class="status_arquivo">
+      <?php
+         include "./funcoes.php";
 
-         </div>
-
-         <div class="identificacao_envio">
-            <div class="ideti_remetente">
-               <img class="icon_person" src = "../image/icons8-pessoa-do-sexo-masculino-90.png" alt="icon do avatar de perfil">
-
-               <span>
-                  <h5 class="nonme_usuario">Nome do professor</h5>                 
-                  <h5 class="email_remetenye"> email@ifba.edu.br </h5>
-               </span>
-            </div>
-               
-            <span>TIPO</span>
-         </div>
-   
-         <div class="info_arquivo">
-         <div>
-            <h4 class="text_title">Titulo: Titulo do arquivo</h5>
-            <h5 class="text_subject">Assunto: Assunto do arquivo</h5>
-            <h5 class="text_number_of_pages">N° de copias: 20</h5>
-         </div>
-         <h5>Até dd/mm/aaa</h5>
-         </div>
-      </div>
-
-      <div class="container_arquivoRece">
-         <div class="status_arquivo">
-
-         </div>
-
-         <div class="identificacao_envio">
-            <div class="ideti_remetente">
-               <img class="icon_person" src = "../image/icons8-pessoa-do-sexo-masculino-90.png" alt="icon do avatar de perfil">
-
-               <span>
-                  <h5 class="nonme_usuario">Nome do professor</h5>                 
-                  <h5 class="email_remetenye"> email@ifba.edu.br </h5>
-               </span>
-            </div>
-               
-            <span>TIPO</span>
-         </div>
-   
-         <div class="info_arquivo">
-         <div>
-            <h4 class="text_title">Titulo: Titulo do arquivo</h5>
-            <h5 class="text_subject">Assunto: Assunto do arquivo</h5>
-            <h5 class="text_number_of_pages">N° de copias: 20</h5>
-         </div>
-         <h5>Até dd/mm/aaa</h5>
-         </div>
-      </div>
-      
-      <div class="container_arquivoRece">
-         <div class="status_arquivo">
-
-         </div>
-
-         <div class="identificacao_envio">
-            <div class="ideti_remetente">
-               <img class="icon_person" src = "../image/icons8-pessoa-do-sexo-masculino-90.png" alt="icon do avatar de perfil">
-
-               <span>
-                  <h5 class="nonme_usuario">Nome do professor</h5>                 
-                  <h5 class="email_remetenye"> email@ifba.edu.br </h5>
-               </span>
-            </div>
-               
-            <span>TIPO</span>
-         </div>
-   
-         <div class="info_arquivo">
-         <div>
-            <h4 class="text_title">Titulo: Titulo do arquivo</h5>
-            <h5 class="text_subject">Assunto: Assunto do arquivo</h5>
-            <h5 class="text_number_of_pages">N° de copias: 20</h5>
-         </div>
-         <h5>Até dd/mm/aaa</h5>
-         </div>
-      </div>
-      
-      <div class="container_arquivoRece">
-         <div class="status_arquivo">
-
-         </div>
-
-         <div class="identificacao_envio">
-            <div class="ideti_remetente">
-               <img class="icon_person" src = "../image/icons8-pessoa-do-sexo-masculino-90.png" alt="icon do avatar de perfil">
-
-               <span>
-                  <h5 class="nonme_usuario">Nome do professor</h5>                 
-                  <h5 class="email_remetenye"> email@ifba.edu.br </h5>
-               </span>
-            </div>
-               
-            <span>TIPO</span>
-         </div>
-   
-         <div class="info_arquivo">
-         <div>
-            <h4 class="text_title">Titulo: Titulo do arquivo</h5>
-            <h5 class="text_subject">Assunto: Assunto do arquivo</h5>
-            <h5 class="text_number_of_pages">N° de copias: 20</h5>
-         </div>
-         <h5>Até dd/mm/aaa</h5>
-         </div>
-      </div>
+         listarArquivos("situacao = '1'", [], "../", "Nenhum arquivo impresso ainda.");
+      ?>
    </main>
 </body>
 </html>

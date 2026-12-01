@@ -2,6 +2,12 @@
    margin: 0;
    padding: 0;
    box-sizing: border-box;
+
+   /*Cores para informar o estado do arquivo*/
+   --azul-arquivo-recebido: #1C1292;
+   --vermelho-nao-impresso: #A40C0C;
+   --verde-impresso: #0CA42E;
+   --amarelo-prazo-proximo: #E2DA0D;
 }
 
 body{
@@ -9,4 +15,12 @@ body{
    background-repeat: no-repeat;
    background-attachment: fixed;
    font-family: 'Inter', sans-serif;
+}
+
+/* mensagem quando não há arquivos ou o banco não respondeu */
+.aviso_conteudo{
+   grid-column: 1 / -1;
+   color: #fff;
+   text-align: center;
+   margin: 2rem 1rem;
 }

@@ -1,7 +1,8 @@
 main{
    background-color: #fff;
-   height: 100vh;
+   min-height: calc(100vh - 4rem);
    width: 100%;
+   padding-bottom: 2rem;
    text-align: center;
    margin: auto;
 }
@@ -12,6 +13,8 @@ main label{
 
 main .info_envio{
    display: flex;
+   flex-wrap: wrap;
+   gap: 1rem;
    justify-content: space-around;
    margin: .2rem auto 1rem;
 }
@@ -47,6 +50,7 @@ main .info_envio .div_numCopia input{
 
 main #upload_pdf{
    width: 60%;
+   max-width: 100%;
    height: 17.8rem;
    padding: 3rem;
    background-color: #D9D9D9;
@@ -57,12 +61,14 @@ main #button_enviar{
    width: 6.7rem;
    height: 1.8rem;
    border: none;
-   background-color: #D9D9D9;
+   background-color: #3C6100;
+   color: #fff;
    border-radius: .3rem;
 }
 
 main #button_enviar:hover{
    background-color: #BEF6CB;
+   color: #1F3205;
    transition: .2s;
    cursor: pointer;
    border: none;
@@ -78,3 +84,36 @@ main .enviar_arquivo{
    padding: .2rem;
 }
 
+/* grupo de opções de cor sem a borda padrão do fieldset */
+main .escolha_cor{
+   border: none;
+   margin: 1rem auto;
+}
+
+main .div_numCopia label{
+   display: block;
+   text-align: left;
+   margin: .8rem .8rem 0;
+}
+
+main .info_envio .div_numCopia input{
+   margin-top: .2rem;
+}
+
+main .enviar_arquivo label{
+   display: block;
+   margin: .5rem auto;
+}
+
+/* telas menores */
+@media (max-width: 700px){
+   main .container_titlAssun input{
+      width: 100%;
+   }
+
+   main #upload_pdf{
+      width: 100%;
+      height: 10rem;
+      padding: 1.5rem;
+   }
+}

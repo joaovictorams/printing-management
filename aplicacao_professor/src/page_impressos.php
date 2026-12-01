@@ -5,7 +5,8 @@
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <link rel="stylesheet" href="../styles/style.css">
-   <title>Home</title>
+   <link rel="stylesheet" href="../styles/conteudo_style.css">
+   <title>Impressos</title>
    <script src="../js/menu.js" defer></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
                   </a>   
                </li>
                <li> 
-                  <a href="../src/enviar_arquivo.php"> Novo envio 
+                  <a href="../src/enviar_arquivo.html"> Novo envio 
                   </a>   
                </li>
 
@@ -47,6 +48,26 @@
          
       </nav>
    </header>
+   <!-- Menu Drop-Down para opções de gerenciamento de login (sair e entrar em um login válido) -->
+   <div class="action">
+      <div class="profile" onclick="menuDropDown()">
+         <img src="../image/icon-profile.svg" alt="">
+      </div>
+      <div class="menu">
+         <h3>Nome do usuário<br><span>Gerenciar conta</span></h3>
+         <ul>
+            <li><img src="https://img.icons8.com/external-inkubators-detailed-outline-inkubators/344/external-profile-ecommerce-user-interface-inkubators-detailed-outline-inkubators.png" alt=""><a href="#">Criar conta</a></li>
+            <li><img src="https://img.icons8.com/ios/344/exit.png" alt=""><a href="#">Sair da conta</a></li>
+         </ul>
+      </div>
+   </div>
 
+   <main>
+      <?php
+        include "./funcoes.php";
+
+        listarArquivos("situacao = '1'", [], "../", "Nenhum arquivo impresso ainda.", false);
+      ?>
+   </main>
 </body>
 </html>
